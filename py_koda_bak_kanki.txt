@@ -1,0 +1,64 @@
+import random
+def arayuz():
+  print("1.Hesap Makinesi")
+  print("2.Meyveler")
+  print("3.şifre oluştur")
+  print("4.exit")
+  secim = input()
+  if secim == "1":
+    hesapMakinesi()
+  elif secim == "2":
+    listeTara()
+  elif secim == "3":
+    RasgeleŞifre()
+  elif secim == "4":
+    print("STOP!")
+  else:
+    print("Gecersiz Secenek")
+    arayuz()
+
+
+def hesapMakinesi():
+ sayi1 = float(input("lütfen 1. sayıyı girin"))
+ sayi2 = float(input("lütfen 2. sayıyı girin"))
+ islem = input("lütfen işlem girin +,-,x,/,%")
+ if islem == "+":
+  print("sonuç:" + str(sayi1 + sayi2))
+ elif islem == "-":
+  print("sonuç:" + str(sayi1 - sayi2))
+ elif islem == "x":
+   print("sonuç:" + str(sayi1 * sayi2))
+ elif islem == "/":
+   print("sonuç:" + str(sayi1 / sayi2))
+ elif islem == "%":
+   print("sonuç:" + "" + str(sayi1 + sayi2))
+ else:
+   print("Geçersiz işlem")
+   hesapMakinesi()
+ arayuz()
+
+def listeTara():
+  liste = ["elma","armut","kayısı"]
+  fiyat = {"elma": 12, "armut": 23, "kayısı": 54}
+  i = 0
+  while i < 3:
+    print(liste[i])
+    print("fiyat:" + str(fiyat[liste[i]]))
+    i += 1
+  arayuz()
+
+def RasgeleŞifre():
+  karakter = "qwertyuiopasdfghjklzxcvbnm1234567890@#₺*.!?";
+  index_karakter = [];
+  uzunluk = int(input("lütfen şifre uzunluk degerini girin."))
+  i = 0
+  while i < uzunluk:
+      rastgele_sayi = random.randint(1, 36)
+      index_karakter.append(karakter[rastgele_sayi])
+      i += 1
+  şifre = "".join(index_karakter)
+  print("şifreniz")
+  print(şifre)
+  arayuz()
+arayuz()
+  
